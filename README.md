@@ -1,44 +1,77 @@
 # 花不花（HuaBuHua Glass）
 
-一个离线优先的 Android 收支记账应用。首页展示收支与预算，支持账单筛选、统计、消费冷静清单、存钱目标以及本地备份与恢复。
+**花不花**是一款面向 Android 的个人收支记账应用，围绕「记下每一笔、看清预算、给冲动消费一点时间」设计。应用采用离线优先方式，账本默认保存在本机，记账和查看统计不依赖网络服务。
 
-## 功能
+> 当前公开版本：**16.0** · Android APK · MIT License
 
-- 支出、收入和「先想想」三种记录入口
-- 月度预算、分类预算和近期收支概览
-- 账单搜索、筛选、日历与统计
-- 心愿冷静期，可选择购买或记录放弃
-- 存钱目标，可将不购买省下的钱存入目标
-- 浅色、深色和跟随系统外观
-- 自定义首页模块、默认记账方式和常用分类
-- 本地 JSON 备份与恢复
-- 可选提醒和 Android 系统身份验证应用锁
+## 界面预览
 
-账本数据默认保存在设备本地。应用不需要网络连接。
+| 首页 | 左侧菜单 |
+|---|---|
+| ![花不花首页](screenshots/home.png) | ![花不花侧边菜单](screenshots/sidebar.png) |
 
-## 下载
+[查看记账与首页设置](screenshots/preferences.png)
 
-[下载花不花 16.0 Android APK](release/HuaBuHua-Glass-16.0.apk)
+## 主要功能
 
-安装包版本为 16.0。覆盖升级时请保留旧应用，以便沿用设备上的本地账本数据。建议重要数据先导出备份。
+### 收支记录
+
+- 分别记录支出和收入，金额、分类、备注与发生时间均可编辑。
+- 使用算式输入金额，支持快速连续记账。
+- 可设置点击加号后的默认操作、记住上次金额和常用分类置顶。
+- 「先想想」将计划购买的物品放入心愿冷静清单，决定购买后再转成支出账单。
+
+### 预算与账单
+
+- 设置月预算和分类预算，查看本月支出、收入、结余及可用预算。
+- 按时间、收支类型和分类筛选账单，也可搜索备注和账目。
+- 通过近期趋势、日历和统计页面回顾消费情况。
+- 首页卡片可以按个人习惯显示或隐藏。
+
+### 心愿与存钱目标
+
+- 为心愿设置金额、冷静时长和说明，到期后再决定是否购买。
+- 购买时可直接生成对应支出记录。
+- 决定不买后，可把省下的钱计入指定存钱目标进度。该操作只更新目标，不会记为收入或改变账本余额。
+
+### 外观、隐私与提醒
+
+- 支持浅色、深色和跟随系统外观。
+- 一键隐藏首页金额。
+- 可选用设备的系统身份验证保护应用。
+- 提供每日记账、心愿冷静期到期和预算提醒选项。提醒需要授予 Android 通知权限。
+
+### 数据和隐私
+
+- 账本保存在应用本地存储中。
+- 支持导出、合并导入和恢复 JSON 备份。
+- 核心记账和统计无需网络服务。请自行妥善保管导出的备份文件。
+
+## 下载和安装
+
+推荐从 [GitHub Releases](https://github.com/my832/huabuhua-glass/releases/latest) 下载最新 APK，也可以直接下载 [花不花 16.0 APK](release/HuaBuHua-Glass-16.0.apk)。
+
+升级已有版本时请直接安装新版并保留旧应用，不要先卸载，以便沿用设备中的本地账本。重大操作前建议先从「备份与恢复」导出一份 JSON 备份。
 
 ## 从源码构建
 
-需要 Android Studio 或 JDK 17、Android SDK Platform 36 和 Android Gradle Plugin 9.5.3 对应的 Gradle 版本。
+需要 Android SDK Platform 36、JDK 17 或更新版本、Gradle 9.9.3，以及 Android Gradle Plugin 9.5.3。请先安装 Android Studio 或相应命令行工具，再按本机环境设置 `JAVA_HOME` 和 `ANDROID_HOME`。
+
+在仓库根目录运行：
 
 ```powershell
-$env:JAVA_HOME = "C:\path\to\jdk-17"
-$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
-
-# 在 android 目录运行
-& "$env:USERPROFILE\.gradle\wrapper\dists\gradle-9.9.3-bin\<wrapper>\gradle-9.9.3\bin\gradle.bat" assembleDebug
+gradle -p android assembleDebug
 ```
 
-项目的 Web 界面位于 `portable/`，Android WebView 外壳和桥接代码位于 `android/src/main/`。Gradle 构建会把 `portable/` 资源复制到 Android assets。
+生成的调试 APK 位于 `android/build/outputs/apk/debug/`。Gradle 构建会把 `portable/` 内的界面资源复制到 Android 应用资源中。项目发布的 16.0 APK 使用项目发布密钥签名，密钥不包含在公开仓库内；自行构建的调试 APK 使用本机调试签名。
 
-构建的 APK 默认使用调试签名。发布签名需要自行配置密钥，不要把签名密钥或密码提交到仓库。
+## 项目结构
+
+- `portable/` — 应用界面、记账逻辑、样式与账本测试
+- `android/src/main/` — Android WebView 外壳、原生桥接、提醒和图标资源
+- `release/` — 当前公开发行版 APK
+- `screenshots/` — 应用界面截图
 
 ## 开源许可
 
-本项目采用 MIT License，详情见 [LICENSE](LICENSE)。
+本项目采用 [MIT License](LICENSE)。欢迎查看、学习、修改和分发。提交修改时请注意保护个人账本、备份文件和签名密钥等私密资料。
