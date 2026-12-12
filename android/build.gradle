@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+android {
+    namespace 'com.huabuhua.glass'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.huabuhua.glass'
+        minSdk 23
+        targetSdk 36
+        versionCode 160
+        versionName '16.0'
+    }
+
+    sourceSets {
+        main.assets.srcDir layout.buildDirectory.dir('generated/portable').get().asFile
+    }
+}
+
+def copyPortableAssets = tasks.register('copyPortableAssets', Sync) {
+    from '../portable'
+    include 'index.html', '*.js', '*.css', 'pig.png'
+    into layout.buildDirectory.dir('generated/portable')
+}
+tasks.named('preBuild') {
+    dependsOn copyPortableAssets
+}
